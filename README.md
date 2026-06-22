@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vraydian — Brand Growth Strategy
 
-## Getting Started
+Marketing site for Vraydian, built with Next.js (App Router) and TypeScript.
 
-First, run the development server:
+The hero, services, and case-study sections share a single canvas-driven background that scans an organic "aircraft" of particle rings as you scroll. The services section uses a sticky scroll-pinned panel sequence (DTC Websites → Crowdfunding → Paid Advertising → Events & PR).
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack)
+- React 19
+- TypeScript
+- Vanilla CSS (no Tailwind)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — start the dev server
+- `npm run build` — production build
+- `npm run start` — serve the production build
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  layout.tsx          Root layout + metadata
+  page.tsx            Server-rendered markup for the full landing page
+  ClientScripts.tsx   Client-only: canvas animation, scroll, carousel, reveal
+  globals.css         All styles
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The page is a server component; everything interactive (canvas particles, scroll-driven camera, carousel, intersection-observer reveals, form submit guard) lives in `app/ClientScripts.tsx` and runs once on mount with proper cleanup.
