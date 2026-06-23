@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ClientScripts from "./ClientScripts";
 
 export default function Home() {
@@ -7,7 +8,15 @@ export default function Home() {
       <canvas id="bgCanvas" />
 
       <nav>
-        <a href="#" className="logo">vraydian.</a>
+        <a href="#" className="logo" aria-label="Vraydian home">
+          <Image
+            src="/assets/vraydian-logo.png"
+            alt="Vraydian"
+            width={96}
+            height={24}
+            priority
+          />
+        </a>
         <ul className="nav-links">
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -231,24 +240,34 @@ export default function Home() {
 
       <footer>
         <div>
-          <div className="f-lg">vraydian.</div>
+          <div className="f-lg">
+            <Image
+              src="/assets/vraydian-logo.png"
+              alt="Vraydian"
+              width={112}
+              height={28}
+            />
+          </div>
           <div className="f-sb">Leading brand growth with global-class strategy</div>
         </div>
         <div className="f-cs">
           <div className="f-c">
             <h4>Contact</h4>
-            <p>Email: mail@vraydian.com</p>
-            <p>Mobile: +44 700 000 7800</p>
+            <p>Email: mark@vraydian.com</p>
+            <p>Phone: +86 18511081783 (CN)</p>
+            <p>Phone: +1 4344669553 (US)</p>
           </div>
           <div className="f-c">
             <h4>Social</h4>
-            <a href="#">Instagram</a>
-            <a href="#">LinkedIn</a>
+            <a href="#">INSTAGRAM</a>
+            <a href="#">FACEBOOK</a>
+            <a href="#">XIAOHONGSHU</a>
           </div>
           <div className="f-c">
             <h4>Location</h4>
-            <p>Apex 360 Building 2</p>
-            <p>Clifton Park, Singapore</p>
+            <p>Room 307, Building C, Zhihui Park</p>
+            <p>Yuangang Avenue, Tianhe District</p>
+            <p>Guangzhou, Guangdong, China</p>
           </div>
         </div>
         <div className="f-cp">© 2025 Vraydian</div>

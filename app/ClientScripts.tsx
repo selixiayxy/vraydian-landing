@@ -15,25 +15,25 @@ export default function ClientScripts() {
     let CY = 0;
 
     const RINGS_DEF = [
-      { wy: 0, r: 140, n: 110, thick: 8, xOff: 0 },
-      { wy: 140, r: 220, n: 160, thick: 10, xOff: 0 },
-      { wy: 320, r: 340, n: 220, thick: 12, xOff: 0 },
-      { wy: 460, r: 160, n: 110, thick: 8, xOff: -380 },
-      { wy: 500, r: 460, n: 300, thick: 14, xOff: 0 },
-      { wy: 680, r: 200, n: 130, thick: 10, xOff: 420 },
-      { wy: 720, r: 540, n: 340, thick: 16, xOff: 0 },
-      { wy: 900, r: 130, n: 90, thick: 7, xOff: 0 },
-      { wy: 940, r: 420, n: 280, thick: 14, xOff: 0 },
-      { wy: 1120, r: 180, n: 120, thick: 9, xOff: -340 },
-      { wy: 1160, r: 320, n: 220, thick: 12, xOff: 0 },
-      { wy: 1340, r: 240, n: 170, thick: 11, xOff: 0 },
-      { wy: 1520, r: 180, n: 130, thick: 9, xOff: 0 },
-      { wy: 1660, r: 120, n: 90, thick: 7, xOff: 0 },
-      { wy: 1780, r: 80, n: 70, thick: 6, xOff: 0 },
+      { wz: 0, r: 140, n: 110, thick: 8, yOff: 0 },
+      { wz: 200, r: 220, n: 160, thick: 10, yOff: 0 },
+      { wz: 440, r: 340, n: 220, thick: 12, yOff: 0 },
+      { wz: 640, r: 160, n: 110, thick: 8, yOff: -120 },
+      { wz: 700, r: 460, n: 300, thick: 14, yOff: 0 },
+      { wz: 940, r: 200, n: 130, thick: 10, yOff: 130 },
+      { wz: 1000, r: 540, n: 340, thick: 16, yOff: 0 },
+      { wz: 1240, r: 130, n: 90, thick: 7, yOff: 0 },
+      { wz: 1300, r: 420, n: 280, thick: 14, yOff: 0 },
+      { wz: 1540, r: 180, n: 120, thick: 9, yOff: -100 },
+      { wz: 1600, r: 320, n: 220, thick: 12, yOff: 0 },
+      { wz: 1840, r: 240, n: 170, thick: 11, yOff: 0 },
+      { wz: 2080, r: 180, n: 130, thick: 9, yOff: 0 },
+      { wz: 2280, r: 120, n: 90, thick: 7, yOff: 0 },
+      { wz: 2440, r: 80, n: 70, thick: 6, yOff: 0 },
     ];
 
-    const A_TOP = RINGS_DEF[0].wy;
-    const A_BOT = RINGS_DEF[RINGS_DEF.length - 1].wy;
+    const A_NOSE = RINGS_DEF[0].wz;
+    const A_TAIL = RINGS_DEF[RINGS_DEF.length - 1].wz;
 
     type Particle = {
       ri: number;
@@ -58,12 +58,11 @@ export default function ClientScripts() {
       }
     });
 
-    const CAM_PITCH = 0.55;
-    const SCALE = 0.55;
-    const FADE = 460;
+    const FOV = 500;
+    const MIN_DEPTH = 40;
 
-    let camY = -300;
-    let targetCamY = -300;
+    let camZ = A_NOSE - 600;
+    let targetCamZ = A_NOSE - 600;
     let t = 0;
     const mouse = { x: -9999, y: -9999 };
 
@@ -84,34 +83,35 @@ export default function ClientScripts() {
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove);
 
+    type DrawPt = { x: number; y: number; sz: number; alpha: number; dz: number };
+
     function drawBg() {
       if (!CTX) return;
       CTX.clearRect(0, 0, W, H);
-      camY += (targetCamY - camY) * 0.07;
+      camZ += (targetCamZ - camZ) * 0.06;
 
-      const cosP = Math.cos(CAM_PITCH);
-      const sinP = Math.sin(CAM_PITCH);
+      const pts: DrawPt[] = [];
 
       for (const p of PARTICLES) {
         const ring = RINGS_DEF[p.ri];
-        const lx = Math.cos(p.ang) * p.rJit;
-        const lz = Math.sin(p.ang) * p.rJit;
+        const wx = Math.cos(p.ang) * p.rJit;
+        const wy = Math.sin(p.ang) * p.rJit + ring.yOff;
+        const wz = ring.wz;
 
-        const wx = lx + ring.xOff;
-        const wy = ring.wy;
-        const wz = lz;
+        const dz = wz - camZ;
+        if (dz < MIN_DEPTH || dz > 2200) continue;
 
-        const yCam = wy - camY;
-        const yRot = yCam * cosP + wz * sinP;
+        const scale = FOV / dz;
+        const sx = CX + wx * scale;
+        const sy = CY + wy * scale;
 
-        if (Math.abs(yCam) > FADE * 1.8) continue;
-        const fade = Math.max(0, 1 - Math.abs(yCam) / FADE);
-        if (fade < 0.01) continue;
+        if (sx < -80 || sx > W + 80 || sy < -80 || sy > H + 80) continue;
 
-        const sx = CX + wx * SCALE;
-        const sy = CY + yRot * SCALE;
-
-        if (sx < -50 || sx > W + 50 || sy < -50 || sy > H + 50) continue;
+        let depthA: number;
+        if (dz < 100) depthA = (dz - MIN_DEPTH) / (100 - MIN_DEPTH);
+        else if (dz > 1600) depthA = Math.max(0, 1 - (dz - 1600) / 600);
+        else depthA = 1;
+        if (depthA < 0.01) continue;
 
         const mdx = sx - mouse.x;
         const mdy = sy - mouse.y;
@@ -126,11 +126,18 @@ export default function ClientScripts() {
         }
 
         const pulse = 0.55 + 0.45 * Math.sin(t * 1.6 + p.pulse);
-        const alpha = p.baseA * fade * pulse;
+        const alpha = p.baseA * depthA * pulse;
+        const drawSz = Math.max(0.3, p.sz * scale * 1.2);
 
+        pts.push({ x: sx + ex, y: sy + ey, sz: drawSz, alpha, dz });
+      }
+
+      pts.sort((a, b) => b.dz - a.dz);
+
+      for (const v of pts) {
         CTX.beginPath();
-        CTX.arc(sx + ex, sy + ey, p.sz, 0, Math.PI * 2);
-        CTX.fillStyle = `rgba(0,255,136,${alpha})`;
+        CTX.arc(v.x, v.y, v.sz, 0, Math.PI * 2);
+        CTX.fillStyle = `rgba(39,255,176,${v.alpha})`;
         CTX.fill();
       }
     }
@@ -138,6 +145,9 @@ export default function ClientScripts() {
     const svcEl = document.getElementById("services");
     const panels = document.querySelectorAll<HTMLDivElement>(".svc-panel");
     let curPanel = 0;
+
+    const CAM_START = A_NOSE - 500;
+    const CAM_END = A_TAIL + 300;
 
     function onScroll() {
       const sy = window.scrollY;
@@ -153,12 +163,11 @@ export default function ClientScripts() {
 
       if (sy < svcTop) {
         const p = svcTop === 0 ? 0 : sy / svcTop;
-        targetCamY = A_TOP - 300 + p * 300;
+        targetCamZ = CAM_START + p * (A_NOSE - 100 - CAM_START);
       } else if (sy <= svcEnd) {
         const svcScrolled = sy - svcTop;
-        const totalDriver = 4 * ih;
-        const progress = svcScrolled / totalDriver;
-        targetCamY = A_TOP + progress * (A_BOT - A_TOP);
+        const progress = Math.min(svcScrolled / (4 * ih), 1);
+        targetCamZ = A_NOSE - 100 + progress * (CAM_END - (A_NOSE - 100));
 
         const idx = Math.min(3, Math.floor(svcScrolled / ih));
         if (idx !== curPanel) {
@@ -166,7 +175,7 @@ export default function ClientScripts() {
           panels.forEach((el, i) => el.classList.toggle("active", i === idx));
         }
       } else {
-        targetCamY = A_BOT + (sy - svcEnd) * 0.3;
+        targetCamZ = CAM_END + (sy - svcEnd) * 0.4;
         if (curPanel !== -1) {
           curPanel = -1;
           panels.forEach((el) => el.classList.remove("active"));
@@ -224,7 +233,7 @@ export default function ClientScripts() {
           const pulse = 0.5 + 0.5 * Math.sin(t * 1.5 + p.pulse);
           sd.ctx.beginPath();
           sd.ctx.arc(px, py, p.sz, 0, Math.PI * 2);
-          sd.ctx.fillStyle = `rgba(0,255,136,${p.alpha * pulse})`;
+          sd.ctx.fillStyle = `rgba(39,255,176,${p.alpha * pulse})`;
           sd.ctx.fill();
         });
       });
