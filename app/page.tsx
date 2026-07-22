@@ -1,6 +1,8 @@
 import Image from "next/image";
 import ClientScripts from "./ClientScripts";
 
+const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const caseStudies = [
   {
     client: "Vocic",
@@ -94,7 +96,7 @@ export default function Home() {
       <nav>
         <a href="#" className="logo" aria-label="Vraydian home">
           <Image
-            src="/assets/vraydian-logo.png"
+            src={`${bp}/assets/vraydian-logo.png`}
             alt="Vraydian"
             width={96}
             height={24}
@@ -236,7 +238,7 @@ export default function Home() {
             {caseStudies.map((cs) => (
               <div className="car-sl" key={cs.client}>
                 <Image
-                  src={`/assets/${cs.image}`}
+                  src={`${bp}/assets/${cs.image}`}
                   alt={cs.client}
                   fill
                   sizes="(max-width: 900px) 90vw, 54vw"
@@ -310,7 +312,7 @@ export default function Home() {
         <div>
           <div className="f-lg">
             <Image
-              src="/assets/vraydian-logo.png"
+              src={`${bp}/assets/vraydian-logo.png`}
               alt="Vraydian"
               width={112}
               height={28}
