@@ -186,98 +186,13 @@ export default function ClientScripts() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    type SlidePt = {
-      cx: number;
-      cy: number;
-      rx: number;
-      ry: number;
-      ang: number;
-      alpha: number;
-      sz: number;
-      pulse: number;
-    };
-    type SlideData = {
-      ctx: CanvasRenderingContext2D;
-      W: number;
-      H: number;
-      pts: SlidePt[];
-    };
-    const slideData: SlideData[] = [];
-
-    const SLIDE_CFG = [
-      [
-        { r: 0.36, dy: -0.18, n: 90 },
-        { r: 0.5, dy: 0.0, n: 130 },
-        { r: 0.38, dy: 0.2, n: 95 },
-      ],
-      [
-        { r: 0.46, dy: -0.12, n: 110 },
-        { r: 0.44, dy: 0.14, n: 105 },
-      ],
-      [
-        { r: 0.3, dy: -0.24, n: 75 },
-        { r: 0.46, dy: -0.07, n: 115 },
-        { r: 0.44, dy: 0.09, n: 110 },
-        { r: 0.28, dy: 0.25, n: 70 },
-      ],
-      [{ r: 0.55, dy: 0, n: 180 }],
-    ];
-
-    function drawSlides() {
-      if (!slideData.length) return;
-      slideData.forEach((sd) => {
-        sd.ctx.clearRect(0, 0, sd.W, sd.H);
-        sd.pts.forEach((p) => {
-          const px = p.cx + Math.cos(p.ang) * p.rx;
-          const py = p.cy + Math.sin(p.ang) * p.ry;
-          const pulse = 0.5 + 0.5 * Math.sin(t * 1.5 + p.pulse);
-          sd.ctx.beginPath();
-          sd.ctx.arc(px, py, p.sz, 0, Math.PI * 2);
-          sd.ctx.fillStyle = `rgba(39,255,176,${p.alpha * pulse})`;
-          sd.ctx.fill();
-        });
-      });
-    }
-
     let rafId = 0;
     function loop() {
       t += 0.016;
       drawBg();
-      drawSlides();
       rafId = requestAnimationFrame(loop);
     }
     rafId = requestAnimationFrame(loop);
-
-    document
-      .querySelectorAll<HTMLCanvasElement>(".car-sl canvas")
-      .forEach((c, si) => {
-        const parent = c.parentElement;
-        c.width = parent?.offsetWidth || 580;
-        c.height = parent?.offsetHeight || 360;
-        const ctx2 = c.getContext("2d");
-        if (!ctx2) return;
-        const cfg = SLIDE_CFG[si % SLIDE_CFG.length];
-        const pts: SlidePt[] = [];
-        cfg.forEach((ring) => {
-          const rx = c.width * ring.r;
-          const ry = rx * 0.28;
-          const cy = c.height * (0.5 + ring.dy);
-          const cx = c.width * 0.5;
-          for (let i = 0; i < ring.n; i++) {
-            pts.push({
-              cx,
-              cy,
-              rx: rx + (Math.random() - 0.5) * 10,
-              ry: ry + (Math.random() - 0.5) * 4,
-              ang: (i / ring.n) * Math.PI * 2 + (Math.random() - 0.5) * 0.05,
-              alpha: 0.25 + Math.random() * 0.55,
-              sz: 0.7 + Math.random() * 1.2,
-              pulse: Math.random() * Math.PI * 2,
-            });
-          }
-        });
-        slideData.push({ ctx: ctx2, W: c.width, H: c.height, pts });
-      });
 
     const cTrk = document.getElementById("cTrk");
     const cSlides = cTrk?.querySelectorAll<HTMLDivElement>(".car-sl");

@@ -1,6 +1,90 @@
 import Image from "next/image";
 import ClientScripts from "./ClientScripts";
 
+const caseStudies = [
+  {
+    client: "Vocic",
+    service: "Website Design",
+    deliverable: "DTC Website Design & Development",
+    image: "vocic.png",
+  },
+  {
+    client: "Creality",
+    service: "PR Communication",
+    deliverable: "200+ media articles from top-tier media in EU and US",
+    image: "Creality.png",
+  },
+  {
+    client: "INKWON",
+    service: "Crowdfunding Campaign",
+    deliverable: "6M+ HKD raised in 2 months, 3,000+ backers",
+    image: "inkwon.png",
+  },
+  {
+    client: "Anker",
+    service: "Graphic Design",
+    deliverable: "Ads creative design",
+    image: "anker.png",
+  },
+  {
+    client: "Aotos",
+    service: "Crowdfunding Campaign",
+    deliverable: "2.7M+ USD raised",
+    image: "Aotos.jpeg",
+  },
+  {
+    client: "Litejam",
+    service: "Crowdfunding Campaign",
+    deliverable: "1M+ USD raised, ROAS at 8",
+    image: "Litejam.png",
+  },
+  {
+    client: "iFLYTEK",
+    service: "AI Translation Earbud GTM",
+    deliverable:
+      "3-month GTM execution: paid ads, KOL, PR, UGC content, social media, EDM",
+    image: "iflytek.png",
+  },
+  {
+    client: "Kiwibit",
+    service: "PR Communication",
+    deliverable:
+      "Featured by CNET, CNN, Wired, TechCrunch, New York Post, Tom's Guide, and 30+ more",
+    image: "Kiwibits.png",
+  },
+  {
+    client: "Popumusic",
+    service: "Crowdfunding Campaign",
+    deliverable: "90K+ USD raised",
+    image: "PopuMusic.png",
+  },
+  {
+    client: "Comulytic",
+    service: "PR Communication",
+    deliverable:
+      "Featured by top-tier media in the US, Japan, Spain, Germany, France, and UK",
+    image: "Comulytic.png",
+  },
+  {
+    client: "Movengine",
+    service: "Crowdfunding Campaign",
+    deliverable: "1M+ HKD raised",
+    image: "moveengine.png",
+  },
+  {
+    client: "Cocinare",
+    service: "DTC Operations",
+    deliverable: "DTC 0-to-1 in the US",
+    image: "cocinare.png",
+  },
+  {
+    client: "Viaim",
+    service: "Thailand DTC Operations",
+    deliverable: "DTC 0-to-1 in Thailand",
+    image: "viaim.png",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -149,38 +233,22 @@ export default function Home() {
         </div>
         <div className="car-out rv">
           <div className="car-trk" id="cTrk">
-            <div className="car-sl">
-              <canvas data-si="0" />
-              <div className="car-ov">
-                <span className="c-tg">DTC Websites</span>
-                <div className="c-ti">INKWON Tag</div>
-                <div className="c-sb">Kickstarter · $180K raised · 2,400% funded</div>
+            {caseStudies.map((cs) => (
+              <div className="car-sl" key={cs.client}>
+                <Image
+                  src={`/assets/${cs.image}`}
+                  alt={cs.client}
+                  fill
+                  sizes="(max-width: 900px) 90vw, 54vw"
+                  style={{ objectFit: "cover" }}
+                />
+                <div className="car-ov">
+                  <span className="c-tg">{cs.service}</span>
+                  <div className="c-ti">{cs.client}</div>
+                  <div className="c-sb">{cs.deliverable}</div>
+                </div>
               </div>
-            </div>
-            <div className="car-sl">
-              <canvas data-si="1" />
-              <div className="car-ov">
-                <span className="c-tg">Paid Advertising</span>
-                <div className="c-ti">iFLYTEK AI Earbuds</div>
-                <div className="c-sb">Meta + KOL · Global launch campaign</div>
-              </div>
-            </div>
-            <div className="car-sl">
-              <canvas data-si="2" />
-              <div className="car-ov">
-                <span className="c-tg">Crowdfunding</span>
-                <div className="c-ti">Anker SOLIX</div>
-                <div className="c-sb">World Cup activation · Multi-market</div>
-              </div>
-            </div>
-            <div className="car-sl">
-              <canvas data-si="3" />
-              <div className="car-ov">
-                <span className="c-tg">Events &amp; PR</span>
-                <div className="c-ti">Accolade Student</div>
-                <div className="c-sb">Xiaohongshu + WeChat · AU market</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
         <div className="car-ct rv">
