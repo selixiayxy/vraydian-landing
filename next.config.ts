@@ -1,12 +1,18 @@
 import type { NextConfig } from "next";
 
-const isPages = process.env.GH_PAGES === "true";
+// Static export is always emitted so any static host (Cloudflare Pages,
+// GitHub Pages, Netlify, S3, …) can serve the `out/` directory.
+// GH_PAGES=true additionally applies the repo-name basePath because the
+// GitHub Pages URL lives at /vraydian-landing/. A custom domain at the
+// root of the site (Cloudflare Pages, or GH Pages with a CNAME) must
+// build WITHOUT that flag so links and assets resolve at /.
+const isGhPages = process.env.GH_PAGES === "true";
 const repo = "vraydian-landing";
-const basePath = isPages ? `/${repo}` : "";
+const basePath = isGhPages ? `/${repo}` : "";
 
 const nextConfig: NextConfig = {
-  ...(isPages && {
-    output: "export",
+  output: "export",
+  ...(isGhPages && {
     basePath,
     assetPrefix: `${basePath}/`,
     trailingSlash: true,
