@@ -20,7 +20,7 @@ const caseStudies = [
     client: "INKWON",
     service: "Crowdfunding Campaign",
     deliverable: "6M+ HKD raised in 2 months, 3,000+ backers",
-    image: "inkwon.png",
+    image: "inkwon_ks.png",
   },
   {
     client: "Anker",
@@ -32,13 +32,13 @@ const caseStudies = [
     client: "Aotos",
     service: "Crowdfunding Campaign",
     deliverable: "2.7M+ USD raised",
-    image: "Aotos.jpeg",
+    image: "Aotos_ks.png",
   },
   {
     client: "Litejam",
     service: "Crowdfunding Campaign",
     deliverable: "1M+ USD raised, ROAS at 8",
-    image: "Litejam.png",
+    image: "Litejam_ks.png",
   },
   {
     client: "iFLYTEK",
@@ -58,7 +58,7 @@ const caseStudies = [
     client: "Popumusic",
     service: "Crowdfunding Campaign",
     deliverable: "90K+ USD raised",
-    image: "PopuMusic.png",
+    image: "PopuMusic_ks.png",
   },
   {
     client: "Comulytic",
